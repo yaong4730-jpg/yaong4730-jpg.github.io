@@ -1,65 +1,128 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verify</title>
+  <title>Discord Verification</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     body {
-      font-family: sans-serif;
+      background-color: #1e1f22;
+      color: #f2f3f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background-color: #2b2d31;
+      border: 1px solid #3f4147;
+      border-radius: 16px;
+      padding: 36px 32px;
+      max-width: 420px;
+      width: 100%;
       text-align: center;
-      margin-top: 90px;
-      background: #141518;
-      color: #f3f4f6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
-    button {
-      padding: 12px 26px;
-      font-size: 16px;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      background: #5865f2;
-      color: #fff;
-      cursor: pointer;
+    .icon {
+      width: 64px;
+      height: 64px;
+      background-color: rgba(88, 101, 242, 0.15);
+      color: #5865f2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 20px;
     }
-    button:hover {
-      background: #4752c4;
-    }
-    #status {
-      margin-top: 24px;
-      font-size: 26px;
+    h1 {
+      font-size: 22px;
       font-weight: 700;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #b5bac1;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background-color: #5865f2;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    .btn:hover {
+      background-color: #4752c4;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .status {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .status.success {
+      display: block;
+      background-color: rgba(35, 165, 90, 0.15);
+      color: #23a55a;
+      border: 1px solid rgba(35, 165, 90, 0.3);
+    }
+    .status.error {
+      display: block;
+      background-color: rgba(242, 63, 67, 0.15);
+      color: #f23f43;
+      border: 1px solid rgba(242, 63, 67, 0.3);
     }
   </style>
 </head>
 <body>
-  <h2 id="title">계정 인증</h2>
-  <button id="verify-btn" type="button">Verify</button>
-  <div id="status"></div>
+  <div class="card">
+    <div class="icon">🛡️</div>
+    <div id="statusBox" class="status"></div>
+    <h1 id="title">계정 인증</h1>
+    <p id="desc">아래 버튼을 눌러 Discord 계정을 연동하면<br>서버 역할이 자동으로 부여됩니다.</p>
+    <!-- 아래 href에 Discord OAuth2 인증 URL 입력 -->
+    <a id="authBtn" class="btn" href="https://discord.com/oauth2/authorize?client_id=1580949390997196982&response_type=code&redirect_uri=http%3A%2F%2F78.154.103.53%3A12075%2Fcallback&scope=identify">
+      Discord로 계속하기
+    </a>
+  </div>
 
   <script>
-    const CLIENT_ID = "1580949390997196982";
-    const CALLBACK_URL = "http://78.154.103.53:12075/callback";
-
-    const btn = document.getElementById("verify-btn");
-    const statusEl = document.getElementById("status");
     const params = new URLSearchParams(window.location.search);
+    const statusBox = document.getElementById("statusBox");
+    const title = document.getElementById("title");
+    const desc = document.getElementById("desc");
+    const authBtn = document.getElementById("authBtn");
 
     if (params.get("verified") === "1") {
-      if (btn) btn.remove();
-      statusEl.textContent = "Success";
+      statusBox.className = "status success";
+      statusBox.textContent = "✅ 인증이 완료되었습니다!";
+      title.textContent = "인증 성공";
+      desc.textContent = "역할이 지급되었습니다. 이제 이 창을 닫고 Discord로 돌아가세요.";
+      authBtn.style.display = "none";
     } else if (params.get("failed") === "1") {
-      if (btn) btn.remove();
-      statusEl.textContent = "Fail";
-    } else if (btn) {
-      btn.addEventListener("click", () => {
-        const authUrl = new URL("https://discord.com/api/oauth2/authorize");
-        authUrl.searchParams.set("client_id", CLIENT_ID);
-        authUrl.searchParams.set("redirect_uri", CALLBACK_URL);
-        authUrl.searchParams.set("response_type", "code");
-        authUrl.searchParams.set("scope", "identify");
-        window.location.href = authUrl.toString();
-      });
+      statusBox.className = "status error";
+      statusBox.textContent = "❌ 인증에 실패했습니다.";
+      title.textContent = "다시 시도해주세요";
+      desc.textContent = "인증 과정 중 오류가 발생했습니다. 아래 버튼을 눌러 다시 진행해주세요.";
     }
   </script>
 </body>
