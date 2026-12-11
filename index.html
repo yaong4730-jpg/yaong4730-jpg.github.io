@@ -33,7 +33,7 @@
   </style>
 </head>
 <body>
-  <h2>계정 인증</h2>
+  <h2 id="title">계정 인증</h2>
   <button id="verify-btn" type="button">Verify</button>
   <div id="status"></div>
 
@@ -46,12 +46,12 @@
     const params = new URLSearchParams(window.location.search);
 
     if (params.get("verified") === "1") {
-      btn.style.display = "none";
+      if (btn) btn.remove();
       statusEl.textContent = "Success";
     } else if (params.get("failed") === "1") {
-      btn.style.display = "none";
+      if (btn) btn.remove();
       statusEl.textContent = "Fail";
-    } else {
+    } else if (btn) {
       btn.addEventListener("click", () => {
         const authUrl = new URL("https://discord.com/api/oauth2/authorize");
         authUrl.searchParams.set("client_id", CLIENT_ID);
