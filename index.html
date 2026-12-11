@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 90px;
+      background: #141518;
+      color: #f3f4f6;
+    }
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: #5865f2;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4752c4;
+    }
+    #status {
+      margin-top: 24px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h2>계정 인증</h2>
+  <button id="verify-btn" type="button">Verify</button>
+  <div id="status"></div>
+
+  <script>
+    const CLIENT_ID = "여기에_CLIENT_ID_입력";
+    const CALLBACK_URL = "https://여기에_백엔드_주소/callback";
+
+    document.getElementById("verify-btn").addEventListener("click", () => {
+      const authUrl = new URL("https://discord.com/api/oauth2/authorize");
+      authUrl.searchParams.set("client_id", CLIENT_ID);
+      authUrl.searchParams.set("redirect_uri", CALLBACK_URL);
+      authUrl.searchParams.set("response_type", "code");
+      authUrl.searchParams.set("scope", "identify");
+      window.location.href = authUrl.toString();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("verified") === "1") {
+      document.getElementById("status").textContent = "verify 성공!";
+    }
+  </script>
+</body>
+</html>
