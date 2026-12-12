@@ -12,16 +12,19 @@
 
 <style>
 :root {
-    --white: #fff;
+    --white: #ffffff;
     --muted: rgba(255,255,255,.68);
-    --line: rgba(255,255,255,.17);
+    --line: rgba(255,255,255,.16);
+    --glass: rgba(10,10,12,.38);
+    --accent-red: #ff453a;
+    --accent-green: #32d74b;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Pretendard', sans-serif;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
@@ -50,16 +53,16 @@ body {
     z-index: -5;
     background-image:
         linear-gradient(
-            90deg,
-            rgba(0,0,0,.30),
-            rgba(0,0,0,.08) 45%,
-            rgba(0,0,0,.38)
+            180deg,
+            rgba(5,5,7,.36) 0%,
+            rgba(5,5,7,.18) 50%,
+            rgba(5,5,7,.48) 100%
         ),
         linear-gradient(
-            0deg,
-            rgba(0,0,0,.30),
-            transparent 45%,
-            rgba(0,0,0,.18)
+            90deg,
+            rgba(0,0,0,.34),
+            rgba(0,0,0,.06) 45%,
+            rgba(0,0,0,.38)
         ),
         url("./rain-window.jpg");
 
@@ -72,7 +75,7 @@ body {
 
 @keyframes backgroundReveal {
     from {
-        opacity: .5;
+        opacity: .45;
         transform: scale(1.07);
     }
     to {
@@ -90,14 +93,14 @@ body {
     pointer-events: none;
     background:
         radial-gradient(
-            ellipse at 18% 45%,
-            rgba(255,255,255,.09),
-            transparent 48%
+            ellipse at 20% 25%,
+            rgba(255,255,255,.11),
+            transparent 50%
         ),
         radial-gradient(
-            ellipse at 85% 15%,
-            rgba(160,160,160,.07),
-            transparent 40%
+            ellipse at 82% 78%,
+            rgba(210,215,225,.07),
+            transparent 45%
         );
 }
 
@@ -107,19 +110,10 @@ body {
     z-index: -2;
     pointer-events: none;
     background:
-        linear-gradient(
-            90deg,
-            rgba(0,0,0,.20),
-            transparent 25%,
-            transparent 75%,
-            rgba(0,0,0,.20)
-        ),
-        linear-gradient(
-            0deg,
-            rgba(0,0,0,.25),
-            transparent 35%,
-            transparent 75%,
-            rgba(0,0,0,.18)
+        radial-gradient(
+            circle at center,
+            transparent 55%,
+            rgba(0,0,0,.42) 100%
         );
 }
 
@@ -158,16 +152,16 @@ body {
 
     background: linear-gradient(
         120deg,
-        rgba(255,255,255,.34),
+        rgba(255,255,255,.32),
         rgba(255,255,255,.04) 45%,
-        rgba(255,255,255,.20)
+        rgba(255,255,255,.18)
     );
 
-    border: 1px solid rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.16);
 
     box-shadow:
-        inset 1px 1px 2px rgba(255,255,255,.22),
-        0 0 7px rgba(255,255,255,.08);
+        inset 1px 1px 2px rgba(255,255,255,.20),
+        0 0 7px rgba(255,255,255,.06);
 
     animation: dropFlow var(--duration) linear infinite;
     animation-delay: var(--delay);
@@ -184,7 +178,7 @@ body {
 
     background: linear-gradient(
         to bottom,
-        rgba(255,255,255,.25),
+        rgba(255,255,255,.24),
         transparent
     );
 }
@@ -210,26 +204,26 @@ body {
 
 .card {
     width: 100%;
-    max-width: 430px;
-    padding: 42px 36px 30px;
+    max-width: 432px;
+    padding: 44px 36px 38px;
 
     position: relative;
     z-index: 2;
     text-align: center;
     overflow: hidden;
 
-    /* High transparency */
-    background: rgba(12,12,12,.32);
+    background: var(--glass);
 
-    backdrop-filter: blur(9px) saturate(115%);
-    -webkit-backdrop-filter: blur(9px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(125%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
 
-    border: 1px solid rgba(255,255,255,.20);
-    border-radius: 23px;
+    border: 1px solid var(--line);
+    border-radius: 26px;
 
     box-shadow:
-        0 25px 90px rgba(0,0,0,.30),
-        inset 0 1px 0 rgba(255,255,255,.18);
+        0 30px 90px rgba(0,0,0,.48),
+        0 0 0 1px rgba(255,255,255,.04) inset,
+        inset 0 1px 0 rgba(255,255,255,.22);
 
     animation: cardAppear .9s cubic-bezier(.2,.8,.2,1) both;
 }
@@ -238,18 +232,18 @@ body {
     content: "";
     position: absolute;
     top: 0;
-    left: 12%;
-    width: 76%;
+    left: 10%;
+    width: 80%;
     height: 1px;
 
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(255,255,255,.85),
+        rgba(255,255,255,.9),
         transparent
     );
 
-    opacity: .65;
+    opacity: .6;
 }
 
 .card::after {
@@ -260,47 +254,23 @@ body {
     border-radius: inherit;
 
     background: linear-gradient(
-        135deg,
-        rgba(255,255,255,.055),
-        transparent 35%,
-        transparent 70%,
-        rgba(255,255,255,.025)
+        145deg,
+        rgba(255,255,255,.07),
+        transparent 38%,
+        transparent 72%,
+        rgba(255,255,255,.02)
     );
 }
 
 @keyframes cardAppear {
     from {
         opacity: 0;
-        transform: translateY(25px) scale(.97);
+        transform: translateY(24px) scale(.975);
     }
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
-}
-
-/* LOGO */
-
-.logo {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 22px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 21px;
-    background: rgba(255,255,255,.10);
-    border: 1px solid rgba(255,255,255,.23);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.18),
-        0 8px 30px rgba(0,0,0,.18);
-
-    font-size: 33px;
-    position: relative;
-    z-index: 1;
 }
 
 /* TEXT */
@@ -310,17 +280,17 @@ body {
     align-items: center;
     gap: 8px;
 
-    padding: 7px 13px;
-    margin-bottom: 18px;
+    padding: 7px 14px;
+    margin-bottom: 20px;
 
-    border-radius: 30px;
-    background: rgba(255,255,255,.09);
-    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.16);
 
     color: rgba(255,255,255,.88);
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.8px;
 
     position: relative;
     z-index: 1;
@@ -331,65 +301,60 @@ body {
     height: 6px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 0 10px rgba(255,255,255,.9);
+    box-shadow: 0 0 10px rgba(255,255,255,.85);
 }
 
 h1 {
     position: relative;
     z-index: 1;
 
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 900;
-    letter-spacing: -.8px;
-    margin-bottom: 13px;
+    letter-spacing: -.9px;
+    line-height: 1.25;
+    margin-bottom: 14px;
 
-    text-shadow: 0 2px 15px rgba(0,0,0,.4);
+    text-shadow: 0 4px 20px rgba(0,0,0,.45);
 }
 
 .description {
     position: relative;
     z-index: 1;
 
-    font-size: 13px;
-    color: rgba(255,255,255,.76);
+    font-size: 13.5px;
+    color: var(--muted);
     line-height: 1.85;
-    margin-bottom: 27px;
+    margin-bottom: 28px;
 
-    text-shadow: 0 1px 8px rgba(0,0,0,.55);
+    text-shadow: 0 1px 10px rgba(0,0,0,.55);
 }
 
 /* STATUS */
 
 .status {
     display: none;
-    padding: 14px;
-    border-radius: 12px;
+    padding: 13px 16px;
+    border-radius: 14px;
     margin-bottom: 20px;
 
     font-size: 13px;
     font-weight: 700;
-    line-height: 1.6;
+    line-height: 1.5;
+    letter-spacing: -.2px;
 }
 
 .status.success {
     display: block;
-    color: #8af0b9;
-    background: rgba(20,120,70,.24);
-    border: 1px solid rgba(100,255,170,.25);
+    color: #9bf6be;
+    background: rgba(50,215,75,.14);
+    border: 1px solid rgba(50,215,75,.32);
 }
 
 .status.error {
     display: block;
-    color: #ff9b9b;
-    background: rgba(150,30,30,.24);
-    border: 1px solid rgba(255,120,120,.25);
-}
-
-.status.already {
-    display: block;
-    color: #ff3b30;
-    background: rgba(180,25,25,.28);
-    border: 1px solid rgba(255,59,48,.45);
+    color: #ffa39e;
+    background: rgba(255,69,58,.14);
+    border: 1px solid rgba(255,69,58,.32);
 }
 
 /* BUTTON */
@@ -399,129 +364,48 @@ h1 {
     z-index: 1;
 
     width: 100%;
-    min-height: 54px;
+    min-height: 55px;
 
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 11px;
 
-    color: #080808;
+    color: #09090b;
     text-decoration: none;
     font-size: 15px;
     font-weight: 800;
+    letter-spacing: -.2px;
 
     background: linear-gradient(
-        110deg,
-        #ffffff,
-        #d7d7d7
+        180deg,
+        #ffffff 0%,
+        #e4e4e7 100%
     );
 
-    border: 1px solid rgba(255,255,255,.55);
-    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 14px;
 
     box-shadow:
-        0 8px 30px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.8);
+        0 10px 28px rgba(0,0,0,.32),
+        inset 0 1px 0 rgba(255,255,255,.95);
 
-    transition: transform .25s ease, box-shadow .25s ease;
+    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
 }
 
 .btn:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f4f4f5 100%
+    );
     box-shadow:
-        0 13px 35px rgba(0,0,0,.32),
-        0 0 20px rgba(255,255,255,.13);
+        0 14px 36px rgba(0,0,0,.42),
+        0 0 24px rgba(255,255,255,.16);
 }
 
 .btn:active {
-    transform: scale(.975);
-}
-
-.btn-icon {
-    font-size: 19px;
-}
-
-/* DIVIDER */
-
-.divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    margin: 25px 0 20px;
-
-    color: rgba(255,255,255,.55);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-
-    position: relative;
-    z-index: 1;
-}
-
-.divider::before,
-.divider::after {
-    content: "";
-    height: 1px;
-    flex: 1;
-    background: rgba(255,255,255,.20);
-}
-
-/* INFO */
-
-.info {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-
-    padding: 14px;
-    text-align: left;
-
-    background: rgba(255,255,255,.075);
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 12px;
-
-    position: relative;
-    z-index: 1;
-}
-
-.info-icon {
-    font-size: 17px;
-}
-
-.info-text {
-    font-size: 11px;
-    color: rgba(255,255,255,.68);
-    line-height: 1.7;
-}
-
-.info-text strong {
-    display: block;
-    color: rgba(255,255,255,.95);
-    font-size: 12px;
-    margin-bottom: 3px;
-}
-
-/* FOOTER */
-
-.footer {
-    position: relative;
-    z-index: 1;
-
-    margin-top: 25px;
-    padding-top: 20px;
-
-    border-top: 1px solid rgba(255,255,255,.15);
-
-    color: rgba(255,255,255,.53);
-    font-size: 10px;
-    letter-spacing: .5px;
-}
-
-.footer span {
-    color: #fff;
-    font-weight: 800;
+    transform: scale(.98);
 }
 
 /* MOBILE */
@@ -532,13 +416,13 @@ h1 {
     }
 
     .card {
-        padding: 35px 23px 25px;
-        border-radius: 20px;
-        background: rgba(12,12,12,.38);
+        padding: 36px 24px 30px;
+        border-radius: 22px;
+        background: rgba(10,10,12,.44);
     }
 
     h1 {
-        font-size: 25px;
+        font-size: 26px;
     }
 
     .background {
@@ -572,8 +456,6 @@ h1 {
 
 <main class="card">
 
-    <div class="logo">🛡️</div>
-
     <div class="tag">
         <span class="tag-dot"></span>
         SECURE VERIFICATION
@@ -594,27 +476,8 @@ h1 {
         class="btn"
         href="https://discord.com/oauth2/authorize?client_id=1580949390997196982&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Funnamed.freesrv.com%2Fcallback&amp;scope=identify"
     >
-        <span class="btn-icon">☁</span>
         Discord로 계속하기
-        <span>→</span>
     </a>
-
-    <div class="divider">SECURITY INFORMATION</div>
-
-    <div class="info">
-        <div class="info-icon">🔒</div>
-        <div class="info-text">
-            <strong>안전한 계정 연동</strong>
-            Discord OAuth2 인증을 사용합니다.
-            비밀번호나 계정 토큰을 입력하지 마세요.
-        </div>
-    </div>
-
-    <div class="footer">
-        POWERED BY <span>DISCORD OAUTH2</span>
-        <br><br>
-        Secure Verification System
-    </div>
 
 </main>
 
@@ -828,19 +691,23 @@ const desc = document.getElementById("desc");
 const authBtn = document.getElementById("authBtn");
 
 if (params.get("already_verified") === "1") {
-    statusBox.className = "status already";
-    statusBox.textContent = "이미 인증되었습니다!";
+    statusBox.className = "status";
+    statusBox.style.display = "none";
 
-    title.textContent = "인증 확인";
-    desc.textContent = "이미 인증이 완료된 상태입니다. Discord로 돌아가세요.";
+    title.textContent = "이미 인증되었습니다!";
+    title.style.color = "#ff453a";
+    title.style.textShadow = "0 0 24px rgba(255,69,58,.35)";
+    title.style.margin = "12px 0 6px";
+
+    desc.textContent = "";
+    desc.style.display = "none";
     authBtn.style.display = "none";
 
 } else if (params.get("verified") === "1") {
     statusBox.className = "status success";
-    statusBox.textContent =
-        "✓ 인증이 성공적으로 완료되었습니다!";
+    statusBox.textContent = "인증이 성공적으로 완료되었습니다!";
 
-    title.textContent = "인증 완료!";
+    title.textContent = "인증 완료";
 
     desc.textContent =
         "Discord 계정 인증이 완료되었습니다. 서버 역할이 지급되었다면 이제 이 창을 닫고 Discord로 돌아가세요.";
@@ -849,8 +716,7 @@ if (params.get("already_verified") === "1") {
 
 } else if (params.get("failed") === "1") {
     statusBox.className = "status error";
-    statusBox.textContent =
-        "✕ 인증 과정에서 오류가 발생했습니다.";
+    statusBox.textContent = "인증 과정에서 오류가 발생했습니다.";
 
     title.textContent = "인증 실패";
 
