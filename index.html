@@ -831,13 +831,8 @@ if (params.get("already_verified") === "1") {
     statusBox.className = "status already";
     statusBox.textContent = "이미 인증되었습니다!";
 
-    title.textContent = "이미 인증되었습니다!";
-    title.style.color = "#ff3b30";
-
-    desc.textContent = "이미 인증되었습니다!";
-    desc.style.color = "#ff3b30";
-    desc.style.fontWeight = "700";
-
+    title.textContent = "인증 확인";
+    desc.textContent = "이미 인증이 완료된 상태입니다. Discord로 돌아가세요.";
     authBtn.style.display = "none";
 
 } else if (params.get("verified") === "1") {
